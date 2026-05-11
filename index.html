@@ -1,0 +1,2300 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2681e1" />
+    <title>شهادتي — مولّد الشهادات بالذكاء الاصطناعي الأول عربياً</title>
+    <meta
+      name="description"
+      content="منصة شهادتي. صمّم شهاداتك من قوالب جاهزة أو بالذكاء الاصطناعي وأرسلها بالجملة عبر البريد الإلكتروني وواتساب والرسائل القصيرة."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Noto+Kufi+Arabic:wght@400;500;600;700&display=swap"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- Custom cursor -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <aside class="sticky-dock" aria-label="اختصارات عائمة">
+      <button
+        type="button"
+        class="sticky-scroll-top"
+        id="stickyScrollTop"
+        aria-label="العودة لأعلى الصفحة"
+        aria-hidden="true"
+        tabindex="-1"
+      >
+        <svg
+          class="sticky-scroll-top__svg"
+          viewBox="0 0 56 56"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient
+              id="stickyRingGrad"
+              x1="0%"
+              y1="0%"
+              x2="100%"
+              y2="100%"
+            >
+              <stop offset="0%" stop-color="#8e27c9" />
+              <stop offset="45%" stop-color="#2681e1" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <circle
+            class="sticky-scroll-top__track"
+            cx="28"
+            cy="28"
+            r="23"
+            fill="none"
+          />
+          <circle
+            class="sticky-scroll-top__progress"
+            id="stickyScrollProgressRing"
+            cx="28"
+            cy="28"
+            r="23"
+            fill="none"
+            stroke="url(#stickyRingGrad)"
+            transform="rotate(-90 28 28)"
+          />
+        </svg>
+        <span class="sticky-scroll-top__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path
+              d="M12 18V11M8 14l4-4 4 4"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+      </button>
+      <a
+        class="sticky-wa"
+        href="https://wa.me/966500000000"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="تواصل معنا على واتساب"
+      >
+        <span class="sticky-wa__inner">
+          <span class="sticky-wa__pulse" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z"
+              stroke="currentColor"
+              stroke-width="1.85"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M9 9c0 4 2 6 6 6 1 0 1.5-.5 1.5-1.5l-1.5-1L13 14c-1-.5-2-1.5-2.5-2.5l1.5-2-1-1.5C10 7 9.5 7.5 9 9Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+      </a>
+    </aside>
+
+    <!-- ============== NAVIGATION ============== -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="القائمة الرئيسية">
+        <!-- logo -->
+        <a href="#" class="brand" aria-label="شهادتي">
+          <span class="brand-mark" aria-hidden="true">ش</span>
+          <span class="brand-name">شهادتي</span>
+        </a>
+
+        <!-- Center links -->
+        <ul class="nav-links" id="navLinks">
+          <li><a href="#features">الميزات</a></li>
+          <li><a href="#how-it-works">كيف يعمل؟</a></li>
+          <li><a href="#mass-send">الإرسال الجماعي</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#faq">الأسئلة الشائعة</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+
+        <!-- Left side actions -->
+        <div class="nav-actions">
+          <a href="#" class="btn btn-outline">تسجيل الدخول</a>
+          <a href="#" class="btn btn-primary">ابدأ مجاناً</a>
+        </div>
+
+        <!-- Mobile toggle -->
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="فتح القائمة"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============== HERO ============== -->
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true">
+          <canvas
+            id="hero-three-bg"
+            class="hero-three-bg"
+            aria-hidden="true"
+          ></canvas>
+        </div>
+        <div class="container">
+          <div class="hero-inner">
+            <a href="#" class="badge badge-pill hero-badge">
+              <span class="badge-tag">جديد</span>
+              <span class="badge-text"
+                >مولّد الشهادات بالذكاء الاصطناعي — الأول عربياً</span
+              >
+              <span class="badge-arrow" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M7.5 3 4 6l3.5 3"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </a>
+
+            <h1 class="hero-title">
+              أنشئ شهاداتك باحترافية و
+              <br />
+              أرسلها في
+              <span class="hero-highlight">ثوانٍ</span>
+            </h1>
+
+            <p class="hero-subtitle">
+              صمّم شهاداتك من قوالب جاهزة أو بالذكاء الاصطناعي أو من الصفر، ثم
+              أرسلها بالجملة لآلاف المتدربين عبر البريد الإلكتروني وواتساب
+              والرسائل القصيرة.
+            </p>
+
+            <ul class="hero-perks">
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" fill="#10b981" />
+                  <path
+                    d="m5 8 2 2 4-4"
+                    stroke="white"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                قوالب مجانية
+              </li>
+              <li>
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="7" fill="#10b981" />
+                  <path
+                    d="m5 8 2 2 4-4"
+                    stroke="white"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                إلغاء الاشتراك في أي وقت
+              </li>
+            </ul>
+
+            <div class="hero-actions">
+              <a href="#" class="btn btn-primary">ابدأ مجاناً</a>
+              <a href="#" class="btn btn-outline"
+                >جرّب مولّد الذكاء الاصطناعي
+              </a>
+            </div>
+
+            <!-- Certificate preview frame -->
+            <div class="hero-preview">
+              <img src="assets/hero-preview.png" alt="معاينة منشئ الشهادات" />
+            </div>
+
+            <!-- Stats row -->
+            <div class="stats">
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="m13 3-9 11h7l-1 7 9-11h-7l1-7Z"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-value">98%</div>
+                <div class="stat-label">نسبة رضا العملاء</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle
+                      cx="9"
+                      cy="8"
+                      r="3.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M2.5 19c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="17"
+                      cy="9"
+                      r="2.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M14 16.5c0-2.5 2-4.5 4.5-4.5s4.5 2 4.5 4.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-value"><bdi>+50,000</bdi></div>
+                <div class="stat-label">شهادة صادرة</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-icon">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="6"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="M9 14.5 7.5 22l4.5-2.5L16.5 22 15 14.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div class="stat-value"><bdi>+200</bdi></div>
+                <div class="stat-label">قالب احترافي</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== FEATURES ============== -->
+      <section class="features section" id="features">
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">الميزات</span>
+              <span class="badge-arrow" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M7.5 3 4 6l3.5 3"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+            <h2>
+              كل ما تحتاجه لإصدار
+              <span class="highlight">الشهادات باحترافية</span>
+            </h2>
+            <p>
+              سواء كنت تنشئ شهادة واحدة أو تُرسل عشرة آلاف، لدينا الأدوات التي
+              تجعل ذلك سهلاً وسريعاً.
+            </p>
+          </header>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon feature-icon--blue">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M23.3333 3.5H4.66667C4.02233 3.5 3.5 4.02233 3.5 4.66667V10.5C3.5 11.1443 4.02233 11.6667 4.66667 11.6667H23.3333C23.9777 11.6667 24.5 11.1443 24.5 10.5V4.66667C24.5 4.02233 23.9777 3.5 23.3333 3.5Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12.8333 16.333H4.66667C4.02233 16.333 3.5 16.8553 3.5 17.4997V23.333C3.5 23.9773 4.02233 24.4997 4.66667 24.4997H12.8333C13.4777 24.4997 14 23.9773 14 23.333V17.4997C14 16.8553 13.4777 16.333 12.8333 16.333Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M23.3333 16.333H19.8333C19.189 16.333 18.6666 16.8553 18.6666 17.4997V23.333C18.6666 23.9773 19.189 24.4997 19.8333 24.4997H23.3333C23.9776 24.4997 24.5 23.9773 24.5 23.333V17.4997C24.5 16.8553 23.9776 16.333 23.3333 16.333Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="chip chip-blue">أكثر من ٢٠٠ قالب</span>
+              <h3>قوالب احترافية جاهزة</h3>
+              <p>
+                اختر من بين مئات القوالب المصممة بعناية لمختلف المناسبات —
+                دورات، فعاليات، تقدير الموظفين، وأكثر.
+              </p>
+              <a href="#" class="link-arrow">
+                <span>تعرّف أكثر</span>
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M11 4 7 8l4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon feature-icon--green">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18.3249 24.842C18.1061 25.0607 17.8094 25.1836 17.5 25.1836C17.1907 25.1836 16.894 25.0607 16.6752 24.842L14.8249 22.9917C14.6061 22.7729 14.4833 22.4762 14.4833 22.1668C14.4833 21.8575 14.6061 21.5608 14.8249 21.342L21.3419 14.825C21.5606 14.6063 21.8573 14.4834 22.1667 14.4834C22.4761 14.4834 22.7727 14.6063 22.9915 14.825L24.8419 16.6753C25.0606 16.8941 25.1834 17.1908 25.1834 17.5001C25.1834 17.8095 25.0606 18.1062 24.8419 18.325L18.3249 24.842Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M21 15.1663L19.3958 7.14668C19.3522 6.92849 19.2471 6.72733 19.0929 6.56692C18.9387 6.40651 18.7418 6.29355 18.5255 6.24135L3.77415 2.36568C3.57982 2.3187 3.37667 2.32244 3.1842 2.37656C2.99173 2.43067 2.8164 2.53334 2.67502 2.67472C2.53365 2.81609 2.43098 2.99142 2.37686 3.1839C2.32275 3.37637 2.319 3.57951 2.36599 3.77385L6.24165 18.5252C6.29385 18.7415 6.40682 18.9383 6.56722 19.0926C6.72763 19.2468 6.9288 19.3519 7.14699 19.3955L15.1667 20.9997"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M2.68335 2.68359L11.1837 11.1839"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M12.8333 15.1667C14.122 15.1667 15.1667 14.122 15.1667 12.8333C15.1667 11.5447 14.122 10.5 12.8333 10.5C11.5447 10.5 10.5 11.5447 10.5 12.8333C10.5 14.122 11.5447 15.1667 12.8333 15.1667Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="chip chip-green">حرية تامة</span>
+              <h3>منشئ من الصفر</h3>
+              <p>
+                اكتب وصفاً بسيطاً وسيُنشئ الذكاء الاصطناعي شهادة فريدة واحترافية
+                فوراً جاهزة للتخصيص.
+              </p>
+              <a href="#" class="link-arrow">
+                <span>تعرّف أكثر</span>
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M11 4 7 8l4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon feature-icon--purple">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M11.5931 18.0833C11.489 17.6795 11.2785 17.3111 10.9837 17.0162C10.6888 16.7214 10.3204 16.511 9.91664 16.4068L2.75914 14.5611C2.63702 14.5265 2.52955 14.4529 2.45302 14.3517C2.37649 14.2504 2.33508 14.1269 2.33508 14C2.33508 13.873 2.37649 13.7496 2.45302 13.6483C2.52955 13.547 2.63702 13.4735 2.75914 13.4388L9.91664 11.592C10.3202 11.4879 10.6886 11.2776 10.9834 10.983C11.2783 10.6884 11.4888 10.3202 11.5931 9.91663L13.4388 2.75913C13.4731 2.63654 13.5466 2.52853 13.648 2.45159C13.7494 2.37465 13.8732 2.33301 14.0006 2.33301C14.1279 2.33301 14.2517 2.37465 14.3531 2.45159C14.4545 2.52853 14.528 2.63654 14.5623 2.75913L16.4068 9.91663C16.511 10.3204 16.7214 10.6888 17.0162 10.9837C17.3111 11.2785 17.6796 11.489 18.0833 11.5931L25.2408 13.4376C25.3639 13.4716 25.4724 13.545 25.5498 13.6466C25.6271 13.7481 25.669 13.8723 25.669 14C25.669 14.1276 25.6271 14.2518 25.5498 14.3534C25.4724 14.455 25.3639 14.5283 25.2408 14.5623L18.0833 16.4068C17.6796 16.511 17.3111 16.7214 17.0162 17.0162C16.7214 17.3111 16.511 17.6795 16.4068 18.0833L14.5611 25.2408C14.5268 25.3634 14.4534 25.4714 14.3519 25.5483C14.2505 25.6253 14.1267 25.6669 13.9994 25.6669C13.8721 25.6669 13.7483 25.6253 13.6468 25.5483C13.5454 25.4714 13.4719 25.3634 13.4376 25.2408L11.5931 18.0833Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M23.3334 3.5V8.16667"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M25.6667 5.83301H21"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M4.66663 19.833V22.1663"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M5.83333 21H3.5"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="chip chip-purple">تقنية AI متقدمة</span>
+              <h3>مولّد الذكاء الاصطناعي</h3>
+              <p>
+                اكتب وصفاً بسيطاً وسيُنشئ الذكاء الاصطناعي شهادة فريدة واحترافية
+                فوراً جاهزة للتخصيص.
+              </p>
+              <a href="#" class="link-arrow">
+                <span>تعرّف أكثر</span>
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M11 4 7 8l4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon feature-icon--gold">
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16.9587 25.3C17.003 25.4105 17.08 25.5047 17.1795 25.5701C17.2789 25.6355 17.396 25.669 17.515 25.6659C17.634 25.6629 17.7492 25.6235 17.8451 25.5531C17.9411 25.4827 18.0132 25.3846 18.0518 25.272L25.6352 3.10533C25.6725 3.00195 25.6796 2.89008 25.6557 2.78281C25.6318 2.67553 25.5778 2.57728 25.5001 2.49957C25.4224 2.42185 25.3241 2.36787 25.2169 2.34395C25.1096 2.32003 24.9977 2.32715 24.8943 2.36449L2.72766 9.94783C2.61508 9.98644 2.51699 10.0586 2.44658 10.1545C2.37617 10.2505 2.3368 10.3657 2.33375 10.4847C2.3307 10.6037 2.36412 10.7207 2.42953 10.8202C2.49494 10.9196 2.5892 10.9967 2.69966 11.041L11.9513 14.751C12.2438 14.8681 12.5095 15.0432 12.7325 15.2658C12.9555 15.4883 13.131 15.7537 13.2487 16.046L16.9587 25.3Z"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M25.4963 2.50488L12.733 15.267"
+                    stroke="white"
+                    stroke-width="2.33333"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+              <span class="chip chip-gold">بضغطة واحدة</span>
+              <h3>إرسال جماعي فوري</h3>
+              <p>
+                ارفع ملف CSV بأسماء المستلمين وأرسل آلاف الشهادات الشخصية فوراً
+                عبر البريد الإلكتروني وواتساب والرسائل القصيرة.
+              </p>
+              <a href="#" class="link-arrow">
+                <span>تعرّف أكثر</span>
+                <svg viewBox="0 0 16 16" fill="none">
+                  <path
+                    d="M11 4 7 8l4 4"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </a>
+            </article>
+          </div>
+
+          <!-- Dark CTA banner -->
+          <div class="cta-banner">
+            <div class="cta-banner__bg" aria-hidden="true"></div>
+            <canvas
+              class="cta-banner__particles"
+              id="cta-particles"
+              aria-hidden="true"
+            ></canvas>
+            <a href="#" class="btn btn-primary cta-btn">
+              ابدأ التصميم
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 4v9m0 0 3-3m-3 3-3-3M5 16h10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </a>
+            <div class="cta-content">
+              <button class="btn btn-outline">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 12 12"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <g clip-path="url(#clip0_784_84)">
+                    <path
+                      d="M6.31473 3.00704C6.18615 2.7489 5.81506 2.74641 5.68527 3.00704L3.22433 7.95235C3.1685 8.06452 3.17659 8.19791 3.24556 8.30251L4.59374 10.3472V11.648C4.59374 11.8422 4.75114 11.9996 4.9453 11.9996H7.05467C7.24883 11.9996 7.40624 11.8422 7.40624 11.648V10.3472L8.75441 8.30251C8.82339 8.19791 8.83147 8.06452 8.77564 7.95235L6.31473 3.00704ZM6.70311 11.2965H5.29686V10.5934H6.70311V11.2965ZM6.86539 9.89023H5.1346L3.94398 8.08442L5.64842 4.65926V8.10898C5.64842 8.30314 5.80583 8.46055 5.99999 8.46055C6.19414 8.46055 6.35155 8.30314 6.35155 8.10898V4.65926L8.05602 8.08442L6.86539 9.89023Z"
+                      fill="#2681E1"
+                    />
+                    <path
+                      d="M10.9453 0C10.487 0 10.0962 0.29393 9.95109 0.703125H7.05469V0.351562C7.05469 0.157406 6.89728 0 6.70312 0H5.29688C5.10272 0 4.94531 0.157406 4.94531 0.351562V0.703125H2.04891C1.90378 0.29393 1.51301 0 1.05469 0C0.473133 0 0 0.473133 0 1.05469C0 1.63624 0.473133 2.10938 1.05469 2.10938C1.51301 2.10938 1.90378 1.81521 2.04891 1.40602H3.36405C1.72587 2.34682 0.703125 4.08485 0.703125 5.97656C0.703125 6.17072 0.860531 6.32812 1.05469 6.32812C1.24884 6.32812 1.40625 6.17072 1.40625 5.97656C1.40625 3.85538 2.90154 2.01047 4.94531 1.52855V1.75781C4.94531 1.95197 5.10272 2.10938 5.29688 2.10938H6.70312C6.89728 2.10938 7.05469 1.95197 7.05469 1.75781V1.52852C9.09846 2.01047 10.5938 3.85538 10.5938 5.97656C10.5938 6.17072 10.7512 6.32812 10.9453 6.32812C11.1395 6.32812 11.2969 6.17072 11.2969 5.97656C11.2969 4.08727 10.2762 2.34823 8.63595 1.40625H9.95109C10.0962 1.81545 10.487 2.10938 10.9453 2.10938C11.5269 2.10938 12 1.63624 12 1.05469C12 0.473133 11.5269 0 10.9453 0ZM1.05469 1.40625C0.860836 1.40625 0.703125 1.24854 0.703125 1.05469C0.703125 0.860836 0.860836 0.703125 1.05469 0.703125C1.24854 0.703125 1.40625 0.860836 1.40625 1.05469C1.40625 1.24854 1.24854 1.40625 1.05469 1.40625ZM6.35156 1.40625H5.64844V0.703125H6.35156V1.40625ZM10.9453 1.40625C10.7515 1.40625 10.5938 1.24854 10.5938 1.05469C10.5938 0.860836 10.7515 0.703125 10.9453 0.703125C11.1392 0.703125 11.2969 0.860836 11.2969 1.05469C11.2969 1.24854 11.1392 1.40625 10.9453 1.40625Z"
+                      fill="#2681E1"
+                    />
+                  </g>
+                  <defs>
+                    <clipPath id="clip0_784_84">
+                      <rect width="12" height="12" fill="white" />
+                    </clipPath>
+                  </defs>
+                </svg>
+                إمكانيات المنشئ
+              </button>
+
+              <h3>صمّم الشهادة كما تتخيّلها تماماً</h3>
+              <p>
+                أضف صور خلفية بجودة عالية، نصوص، شعارات، وعناصر تصميمية. احفظ
+                كقالب لاستخدامه لاحقاً.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== HOW IT WORKS ============== -->
+      <section class="how section" id="how-it-works">
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">كيف يعمل</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle
+                  cx="8"
+                  cy="8"
+                  r="7"
+                  stroke="#2681e1"
+                  stroke-width="1.4"
+                />
+                <path
+                  d="M8 4v4l2 2"
+                  stroke="#2681e1"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </span>
+            <h2>
+              <span class="highlight-blue">ثلاث خطوات</span>
+              بسيطة جداً
+            </h2>
+            <p>من التصميم إلى التسليم في أقل من دقيقتين.</p>
+          </header>
+
+          <div class="how-stage">
+            <!-- Decorative SVG track connecting the 3 nodes -->
+            <svg
+              class="how-track"
+              viewBox="0 0 1000 80"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <defs>
+                <linearGradient
+                  id="howTrackGrad"
+                  x1="100%"
+                  y1="0%"
+                  x2="0%"
+                  y2="0%"
+                >
+                  <stop offset="0%" stop-color="#2681e1" />
+                  <stop offset="50%" stop-color="#8e27c9" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+                <filter
+                  id="howTrackGlow"
+                  x="-50%"
+                  y="-100%"
+                  width="200%"
+                  height="300%"
+                >
+                  <feGaussianBlur stdDeviation="3" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <path
+                class="how-track-bg"
+                d="M 880 40 Q 690 -10 500 40 T 120 40"
+                fill="none"
+                stroke="rgba(38,129,225,0.18)"
+                stroke-width="2"
+                stroke-dasharray="4 8"
+              />
+              <path
+                class="how-track-active"
+                d="M 880 40 Q 690 -10 500 40 T 120 40"
+                fill="none"
+                stroke="url(#howTrackGrad)"
+                stroke-width="3"
+                stroke-linecap="round"
+                filter="url(#howTrackGlow)"
+              />
+              <circle
+                class="how-track-dot"
+                r="9"
+                fill="#fff"
+                stroke="#2681e1"
+                stroke-width="3"
+                filter="url(#howTrackGlow)"
+              />
+            </svg>
+
+            <!-- Interactive step nodes -->
+            <div class="how-nodes" role="tablist" aria-label="خطوات العمل">
+              <button
+                class="how-node is-active"
+                data-step="1"
+                role="tab"
+                aria-selected="true"
+              >
+                <span class="how-node-disk how-node-disk--blue">
+                  <!-- progress ring -->
+                  <svg
+                    class="node-progress-ring"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      class="node-progress-track"
+                      cx="50"
+                      cy="50"
+                      r="46"
+                    />
+                    <circle class="node-progress-fill" cx="50" cy="50" r="46" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect
+                      x="4"
+                      y="4"
+                      width="7"
+                      height="7"
+                      rx="1.4"
+                      stroke="white"
+                      stroke-width="1.6"
+                    />
+                    <rect
+                      x="13"
+                      y="4"
+                      width="7"
+                      height="7"
+                      rx="1.4"
+                      stroke="white"
+                      stroke-width="1.6"
+                    />
+                    <rect
+                      x="4"
+                      y="13"
+                      width="7"
+                      height="7"
+                      rx="1.4"
+                      stroke="white"
+                      stroke-width="1.6"
+                    />
+                    <rect
+                      x="13"
+                      y="13"
+                      width="7"
+                      height="7"
+                      rx="1.4"
+                      stroke="white"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <em class="how-node-num">1</em>
+                </span>
+                <span class="how-node-label">اختر أو أنشئ</span>
+              </button>
+              <button
+                class="how-node"
+                data-step="2"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="how-node-disk how-node-disk--purple">
+                  <!-- progress ring -->
+                  <svg
+                    class="node-progress-ring"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      class="node-progress-track"
+                      cx="50"
+                      cy="50"
+                      r="46"
+                    />
+                    <circle class="node-progress-fill" cx="50" cy="50" r="46" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 4v3M12 17v3M4 12H1M23 12h-3M5.6 5.6 7.7 7.7M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"
+                      stroke="white"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="12"
+                      r="4"
+                      stroke="white"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                  <em class="how-node-num">2</em>
+                </span>
+                <span class="how-node-label">خصّص بحرية</span>
+              </button>
+              <button
+                class="how-node"
+                data-step="3"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="how-node-disk how-node-disk--green">
+                  <!-- progress ring -->
+                  <svg
+                    class="node-progress-ring"
+                    viewBox="0 0 100 100"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      class="node-progress-track"
+                      cx="50"
+                      cy="50"
+                      r="46"
+                    />
+                    <circle class="node-progress-fill" cx="50" cy="50" r="46" />
+                  </svg>
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 28 28"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M16.9587 25.3C17.003 25.4105 17.08 25.5047 17.1795 25.5701C17.2789 25.6355 17.396 25.669 17.515 25.6659C17.634 25.6629 17.7492 25.6235 17.8451 25.5531C17.9411 25.4827 18.0132 25.3846 18.0518 25.272L25.6352 3.10533C25.6725 3.00195 25.6796 2.89008 25.6557 2.78281C25.6318 2.67553 25.5778 2.57728 25.5001 2.49957C25.4224 2.42185 25.3241 2.36787 25.2169 2.34395C25.1096 2.32003 24.9977 2.32715 24.8943 2.36449L2.72766 9.94783C2.61508 9.98644 2.51699 10.0586 2.44658 10.1545C2.37617 10.2505 2.3368 10.3657 2.33375 10.4847C2.3307 10.6037 2.36412 10.7207 2.42953 10.8202C2.49494 10.9196 2.5892 10.9967 2.69966 11.041L11.9513 14.751C12.2438 14.8681 12.5095 15.0432 12.7325 15.2658C12.9555 15.4883 13.131 15.7537 13.2487 16.046L16.9587 25.3Z"
+                      stroke="white"
+                      stroke-width="2.33333"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M25.4963 2.50488L12.733 15.267"
+                      stroke="white"
+                      stroke-width="2.33333"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+
+                  <em class="how-node-num">3</em>
+                </span>
+                <span class="how-node-label">أرسل وصدّر</span>
+              </button>
+            </div>
+
+            <!-- Display panel (image + content) -->
+            <div class="how-display" data-active-step="1">
+              <span
+                class="how-display-blob how-display-blob--a"
+                aria-hidden="true"
+              ></span>
+              <span
+                class="how-display-blob how-display-blob--b"
+                aria-hidden="true"
+              ></span>
+
+              <div class="how-display-grid">
+                <div class="how-display-content">
+                  <div class="how-display-meta">
+                    <span class="display-num" data-display="num">01</span>
+                    <span class="display-step-tag" data-display="eyebrow"
+                      >الخطوة 1</span
+                    >
+                  </div>
+                  <h3 class="display-title" data-display="title">
+                    اختر أو أنشئ
+                  </h3>
+                  <span class="chip chip-blue" data-display="chip"
+                    >ابدأ بطريقتك</span
+                  >
+                  <p class="display-desc" data-display="desc">
+                    استخدم قوالبنا الاحترافية أو اكتب وصفاً لشهادتك وسيقوم
+                    الذكاء الاصطناعي بتصميمها فوراً، أو ابدأ من قماش فارغ.
+                  </p>
+                  <ul class="display-list" data-display="list">
+                    <li>
+                      <span>أكثر من 200 قالب جاهز</span>
+                      <span class="how-list-icon">
+                        <svg viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="m4 8 3 3 5-6"
+                            stroke="#2681e1"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </li>
+                    <li>
+                      <span>مولّد بالذكاء الاصطناعي</span>
+                      <span class="how-list-icon">
+                        <svg viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="m4 8 3 3 5-6"
+                            stroke="#2681e1"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </li>
+                    <li>
+                      <span>منشئ من الصفر</span>
+                      <span class="how-list-icon">
+                        <svg viewBox="0 0 16 16" fill="none">
+                          <path
+                            d="m4 8 3 3 5-6"
+                            stroke="#2681e1"
+                            stroke-width="1.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          />
+                        </svg>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="how-display-media">
+                  <div class="how-display-frame">
+                    <img
+                      src="assets/step1.svg"
+                      alt="عرض منشئ الشهادات"
+                      data-display="img"
+                    />
+                    <span class="how-display-pin">
+                      <span class="status-dot status-dot--green"></span>
+                      مباشر الآن
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== MASS SEND ============== -->
+      <section class="mass section" id="mass-send">
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">الإرسال الجماعي</span>
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M2 3h12l-6 5-6-5Z" fill="#2681e1" />
+                <path
+                  d="M2 5v8h12V5"
+                  stroke="#2681e1"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <h2>
+              <span class="highlight-blue">وصّل</span>
+              طلابك أينما كانوا
+            </h2>
+            <p>
+              لا تعتمد على قناة واحدة. أرسل آلاف الشهادات الشخصية دفعة واحدة عبر
+              قنوات متعددة بضغطة زر.
+            </p>
+          </header>
+
+          <div class="mass-content">
+            <div class="mass-details">
+              <span class="chip chip-blue">كيف يتم الإرسال</span>
+              <ul class="check-list">
+                <li>
+                  <span class="check-circle">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>ارفع ملف CSV بأسماء المستلمين وبياناتهم</span>
+                </li>
+                <li>
+                  <span class="check-circle">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>دعم قنوات الواتساب والبريد الإلكتروني</span>
+                </li>
+                <li>
+                  <span class="check-circle">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>اختر قناة الإرسال أو اجمع بينها</span>
+                </li>
+                <li>
+                  <span class="check-circle">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>اضغط إرسال نحن نتكفّل بالباقي</span>
+                </li>
+                <li>
+                  <span class="check-circle">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                  <span>تقرير التسليم الفوري</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mass-visual">
+              <div class="mass-ripple-layer" aria-hidden="true">
+                <span class="mass-ripple-ring"></span>
+                <span class="mass-ripple-ring"></span>
+                <span class="mass-ripple-ring"></span>
+                <span class="mass-ripple-ring"></span>
+                <span class="mass-ripple-ring"></span>
+                <span class="mass-ripple-dot mass-ripple-dot--a">15</span>
+                <span class="mass-ripple-dot mass-ripple-dot--b">13</span>
+              </div>
+              <div class="mass-float-layer" aria-hidden="true">
+                <div class="mass-float mass-float--wa">
+                  <span class="mass-float-badge">1</span>
+                  <span class="mass-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z"
+                        stroke="#25D366"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M9 9c0 4 2 6 6 6 1 0 1.5-.5 1.5-1.5l-1.5-1L13 14c-1-.5-2-1.5-2.5-2.5l1.5-2-1-1.5C10 7 9.5 7.5 9 9Z"
+                        fill="#25D366"
+                      />
+                    </svg>
+                  </span>
+                </div>
+                <div class="mass-float mass-float--mail">
+                  <span class="mass-float-badge mass-float-badge--blue"
+                    >13</span
+                  >
+                  <span class="mass-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="14"
+                        rx="2"
+                        stroke="#2681e1"
+                        stroke-width="1.8"
+                      />
+                      <path
+                        d="m3 7 9 7 9-7"
+                        stroke="#2681e1"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+                <div class="mass-float mass-float--sms mass-float--sms-a">
+                  <span class="mass-float-badge mass-float-badge--purple"
+                    >3</span
+                  >
+                  <span class="mass-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 21a9 9 0 0 1-4.5-1.2L4 22l2.3-3.3A8.94 8.94 0 0 1 3 12a9 9 0 1 1 9 9Z"
+                        stroke="#8e27c9"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M8 11h8M8 14h5"
+                        stroke="#8e27c9"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+                <div class="mass-float mass-float--sms mass-float--sms-b">
+                  <span class="mass-float-badge mass-float-badge--blue">2</span>
+                  <span class="mass-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 21a9 9 0 0 1-4.5-1.2L4 22l2.3-3.3A8.94 8.94 0 0 1 3 12a9 9 0 1 1 9 9Z"
+                        stroke="#5b8def"
+                        stroke-width="1.8"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M8 11h8M8 14h5"
+                        stroke="#5b8def"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="mass-image">
+                <img src="assets/hero-preview.png" alt="منصة الإرسال الجماعي" />
+              </div>
+            </div>
+          </div>
+
+          <!-- <div class="mass-channels">
+            <canvas
+              class="mass-channels__flow"
+              id="mass-flow"
+              aria-hidden="true"
+            ></canvas>
+            <div class="chip-row">
+              <span class="chip chip-blue">طرق الإرسال</span>
+            </div>
+            <div class="channel-grid">
+              <article class="channel-card">
+                <div class="channel-icon channel-icon--green">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path
+                      d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M9 9c0 4 2 6 6 6 1 0 1.5-.5 1.5-1.5l-1.5-1L13 14c-1-.5-2-1.5-2.5-2.5l1.5-2-1-1.5C10 7 9.5 7.5 9 9Z"
+                      fill="white"
+                    />
+                  </svg>
+                </div>
+                <h3>واتساب</h3>
+                <p>
+                  أعلى معدل فتح في تاريخ المراسلة. أرسل الشهادة مباشرةً لرقم
+                  الواتساب.
+                </p>
+              </article>
+              <article class="channel-card">
+                <div class="channel-icon channel-icon--purple">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect
+                      x="3"
+                      y="6"
+                      width="18"
+                      height="14"
+                      rx="2"
+                      stroke="white"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      d="M3 9h18M7 14h6"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <h3>التحميل المباشر</h3>
+                <p>يمكنك التحميل المباشر لمجموعة من الشهادات دفعة واحدة</p>
+              </article>
+              <article class="channel-card">
+                <div class="channel-icon channel-icon--blue">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2"
+                      stroke="white"
+                      stroke-width="1.8"
+                    />
+                    <path
+                      d="m3 7 9 7 9-7"
+                      stroke="white"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3>البريد الإلكتروني</h3>
+                <p>
+                  أرسل بريداً منسّقاً مع الشهادة كمرفق PDF. تتبّع معدلات الفتح
+                  والتحميل.
+                </p>
+              </article>
+            </div>
+          </div> -->
+        </div>
+      </section>
+
+      <!-- ============== PRICING ============== -->
+      <section class="pricing section" id="pricing">
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">الاشتراكات</span>
+              <span class="badge-arrow" aria-hidden="true">
+                <svg viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M7.5 3 4 6l3.5 3"
+                    stroke="white"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+            <h2>
+              <span class="highlight-blue">خطة</span>
+              تناسب احتياجاتك
+            </h2>
+            <p>ابدأ مجاناً وطوّر اشتراكك مع نمو أعمالك. بدون رسوم خفية.</p>
+
+            <div
+              class="billing-toggle"
+              role="tablist"
+              aria-label="فترة الاشتراك"
+            >
+              <button
+                class="billing-btn"
+                data-period="annual"
+                role="tab"
+                aria-selected="false"
+              >
+                <span class="billing-save">وفّر ٣٠٪</span>
+                سنوي
+              </button>
+              <button
+                class="billing-btn is-active"
+                data-period="monthly"
+                role="tab"
+                aria-selected="true"
+              >
+                شهري
+              </button>
+            </div>
+          </header>
+
+          <div class="pricing-grid">
+            <!-- Enterprise plan -->
+            <article class="plan-card">
+              <div class="plan-head">
+                <div class="plan-icon plan-icon--purple">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M3 8h14l-2 9H5l-2-9Z"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M3 8 7 4l3 3 3-3 4 4"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3>المؤسسي</h3>
+              </div>
+              <div class="plan-price">
+                <span class="plan-currency">ريال / شهرياً</span>
+                <span class="plan-amount">99</span>
+              </div>
+              <p class="plan-tag">مثالي للأفراد والمبتدئين</p>
+              <hr class="plan-sep" />
+              <ul class="plan-list">
+                <li>
+                  <span>٥ شهادات شهرياً</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>١٠ قوالب أساسية</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>تصدير PDF</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>منشئ الشهادات</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>دعم عبر البريد</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+              </ul>
+              <a href="#" class="btn btn-outline plan-cta">ابدأ مجاناً</a>
+            </article>
+
+            <!-- Pro / popular plan -->
+            <article class="plan-card plan-card--featured">
+              <div class="plan-popular">
+                <svg viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                  <path
+                    d="M6.5 1l1.6 3.4 3.6.5-2.6 2.6.6 3.6-3.2-1.7-3.2 1.7.6-3.6L1.3 4.9l3.6-.5L6.5 1Z"
+                    fill="white"
+                  />
+                </svg>
+                الأكثر شعبية
+              </div>
+              <div class="plan-head">
+                <div class="plan-icon plan-icon--white">
+                  <svg viewBox="0 0 21 21" fill="none" aria-hidden="true">
+                    <path
+                      d="m10.5 2 2.7 5.5 6 .9-4.4 4.3 1 6L10.5 16l-5.4 2.7 1-6L1.8 8.4l6-.9L10.5 2Z"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <h3>الاحترافي</h3>
+              </div>
+              <div class="plan-price">
+                <span class="plan-currency">ريال / شهرياً</span>
+                <span class="plan-amount">99</span>
+              </div>
+              <p class="plan-tag">مثالي للأفراد والمبتدئين</p>
+              <hr class="plan-sep plan-sep--dark" />
+              <ul class="plan-list">
+                <li>
+                  <span>٥ شهادات شهرياً</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>١٠ قوالب أساسية</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>تصدير PDF</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>منشئ الشهادات</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>دعم عبر البريد</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+              </ul>
+              <a href="#" class="btn btn-primary plan-cta">ابدأ مجاناً</a>
+            </article>
+
+            <!-- Free plan -->
+            <article class="plan-card">
+              <div class="plan-head">
+                <div class="plan-icon plan-icon--gray">
+                  <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <circle
+                      cx="10"
+                      cy="10"
+                      r="7"
+                      stroke="white"
+                      stroke-width="1.5"
+                    />
+                    <path
+                      d="M10 6v4l2.5 2.5"
+                      stroke="white"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                </div>
+                <h3>المجاني</h3>
+              </div>
+              <div class="plan-price">
+                <span class="plan-currency">ريال / شهرياً</span>
+                <span class="plan-amount">صفر</span>
+              </div>
+              <p class="plan-tag">مثالي للأفراد والمبتدئين</p>
+              <hr class="plan-sep" />
+              <ul class="plan-list">
+                <li>
+                  <span>٥ شهادات شهرياً</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>١٠ قوالب أساسية</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>تصدير PDF</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>منشئ الشهادات</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>دعم عبر البريد</span
+                  ><span class="check-circle"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m4 8 3 3 5-6"
+                        stroke="#2681e1"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+              </ul>
+              <a href="#" class="btn btn-outline plan-cta">ابدأ مجاناً</a>
+            </article>
+          </div>
+
+          <div class="pricing-perks">
+            <span
+              ><svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="m4 8 3 3 5-6"
+                  stroke="#10b981"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >دعم على مدار الساعة</span
+            >
+            <span
+              ><svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="m4 8 3 3 5-6"
+                  stroke="#10b981"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >تجربة مجانية ١٤ يوماً</span
+            >
+            <span
+              ><svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="m4 8 3 3 5-6"
+                  stroke="#10b981"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >إلغاء الاشتراك في أي وقت</span
+            >
+            <span
+              ><svg viewBox="0 0 16 16" fill="none">
+                <path
+                  d="m4 8 3 3 5-6"
+                  stroke="#10b981"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                /></svg
+              >بدون رسوم خفية</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== FAQ ============== -->
+      <section class="faq section" id="faq">
+        <canvas
+          id="faq-shapes-canvas"
+          class="faq-shapes-canvas"
+          aria-hidden="true"
+        ></canvas>
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">الأسئلة الشائعة</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="9"
+                  stroke="#2681e1"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="M9.5 9.5a2.5 2.5 0 1 1 3.7 2.2c-.7.4-1.2 1-1.2 1.8"
+                  stroke="#2681e1"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+                <circle cx="12" cy="17" r="0.9" fill="#2681e1" />
+              </svg>
+            </span>
+            <h2>
+              كل ما تريد
+              <span class="highlight-blue">معرفته</span>
+            </h2>
+            <p>إجابات على أكثر الأسئلة شيوعاً. لم تجد إجابتك؟ تواصل معنا</p>
+          </header>
+
+          <div class="faq-list">
+            <details class="faq-item is-open">
+              <summary>
+                <span>هل يمكنني الإرسال عبر واتساب مباشرةً؟</span>
+                <span class="faq-icon faq-icon--solid">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M4 6l4 4 4-4"
+                      stroke="white"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                نعم، تدعم منصتنا الإرسال المباشر عبر واتساب بالاندماج مع واجهة
+                برمجية رسمية. ما عليك سوى توفير أرقام الهواتف في ملف CSV
+                وسنتكفّل بالباقي — رسالة مخصصة مع الشهادة كصورة أو PDF.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>كيف يعمل مولّد الشهادات بالذكاء الاصطناعي؟</span>
+                <span class="faq-icon">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                اكتب وصفاً للشهادة (المناسبة، الجمهور، الألوان، نمط التصميم)
+                وسيُنشئ الذكاء الاصطناعي قالباً متكاملاً جاهزاً للتحرير في
+                ثوانٍ.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>ما الصيغ التي يمكنني تصدير الشهادات بها؟</span>
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                يمكنك التصدير بصيغ PDF عالية الجودة، PNG، JPG. كما يمكنك إصدار
+                رابط آمن لمشاركة الشهادة مباشرةً.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>هل يمكنني استخدام شعار شركتي وألوانها على الشهادات؟</span>
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                بكل تأكيد. ارفع شعار شركتك واختر ألوان هويّتك التجارية ليُطبَّق
+                ذلك على جميع شهاداتك تلقائياً.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>كيف يتم تخصيص الشهادة لكل طالب تلقائياً؟</span>
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                تستخدم المنصة حقولاً ديناميكية مرتبطة بأعمدة ملف CSV. تُملأ
+                بيانات كل طالب (الاسم، التاريخ، رقم الشهادة) تلقائياً عند
+                الإصدار.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>هل توجد فترة تجريبية مجانية للخطة الاحترافية؟</span>
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                نعم، نوفّر تجربة مجانية لمدة ١٤ يوماً للخطة الاحترافية بدون
+                الحاجة لبطاقة ائتمانية.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>هل المنصة آمنة وتحافظ على بيانات الطلاب؟</span>
+
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                جميع البيانات مشفّرة أثناء النقل والتخزين، ونلتزم بأعلى معايير
+                الأمان والخصوصية.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>هل يمكنني استخدام المنصة على الجوال؟</span>
+                <span class="faq-icon"
+                  ><svg viewBox="0 0 16 16" fill="none">
+                    <path
+                      d="M6 4l4 4-4 4"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    /></svg
+                ></span>
+              </summary>
+              <div class="faq-divider"></div>
+              <p class="faq-answer">
+                نعم، المنصة متجاوبة بالكامل وتعمل بسلاسة على الهاتف والجهاز
+                اللوحي والحاسوب.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============== CONTACT ============== -->
+      <section class="contact section" id="contact">
+        <div class="container">
+          <header class="section-head">
+            <span class="badge badge-pill">
+              <span class="badge-text">تواصل معنا</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect
+                  x="3"
+                  y="6"
+                  width="18"
+                  height="13"
+                  rx="2"
+                  stroke="#2681e1"
+                  stroke-width="1.6"
+                />
+                <path
+                  d="m3 8 9 6 9-6"
+                  stroke="#2681e1"
+                  stroke-width="1.6"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </span>
+            <h2>
+              نحن هنا
+              <span class="highlight-dark">لمساعدتك</span>
+            </h2>
+            <p>
+              سواء كان لديك سؤال أو تريد حجز عرض تقديمي، فريقنا مستعد دائماً.
+            </p>
+          </header>
+
+          <div class="contact-grid">
+            <!-- Form -->
+            <form class="contact-form" id="contactForm" novalidate>
+              <h3>أرسل لنا رسالة</h3>
+              <div class="row">
+                <div class="field">
+                  <label for="cname"
+                    ><span class="req">*</span> الاسم الثلاثي</label
+                  >
+                  <input
+                    type="text"
+                    id="cname"
+                    name="name"
+                    placeholder="أدخل الأسم الثلاثي"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="cemail"
+                    ><span class="req">*</span> البريد الإلكتروني</label
+                  >
+                  <input
+                    type="email"
+                    id="cemail"
+                    name="email"
+                    placeholder="أدخل البريد الإلكتروني"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="csubject"
+                  ><span class="req">*</span> موضوع الرسالة</label
+                >
+                <input
+                  type="text"
+                  id="csubject"
+                  name="subject"
+                  placeholder="أدخل موضوع الرسالة"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="cmessage"><span class="req">*</span> رسالتك</label>
+                <textarea
+                  id="cmessage"
+                  name="message"
+                  rows="6"
+                  placeholder="أدخل رسالتك"
+                  required
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="btn btn-primary btn-block contact-submit"
+              >
+                أرسل الآن
+              </button>
+            </form>
+
+            <aside class="contact-side">
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect
+                      x="3"
+                      y="5"
+                      width="18"
+                      height="14"
+                      rx="2"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                    />
+                    <path
+                      d="m3 7 9 7 9-7"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="info-label">البريد الإلكتروني</p>
+                  <p class="info-value" dir="ltr">info@certificate.com</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M5 4h3l2 5-2.5 1.5a12 12 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A14 14 0 0 1 4 7a3 3 0 0 1 1-3Z"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="info-label">الهاتف</p>
+                  <p class="info-value" dir="ltr">+966500000000</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="info-label">واتساب</p>
+                  <p class="info-value" dir="ltr">+966500000000</p>
+                </div>
+              </div>
+              <div class="info-card">
+                <div class="info-icon">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 21s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12Z"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                      stroke-linejoin="round"
+                    />
+                    <circle
+                      cx="12"
+                      cy="9"
+                      r="2.5"
+                      stroke="#2681e1"
+                      stroke-width="1.6"
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <p class="info-label">الموقع</p>
+                  <p class="info-value">الرياض، المملكة العربية السعودية</p>
+                </div>
+              </div>
+
+              <div class="support-card">
+                <div class="support-head">
+                  <svg viewBox="0 0 16 16" fill="none">
+                    <circle
+                      cx="8"
+                      cy="8"
+                      r="6.5"
+                      stroke="#7db7f6"
+                      stroke-width="1.4"
+                    />
+                    <path
+                      d="M8 4.5V8l2.5 1.5"
+                      stroke="#7db7f6"
+                      stroke-width="1.4"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <span>أوقات الدعم</span>
+                </div>
+                <p>
+                  فريق الدعم متاح من السبت إلى الخميس، من 10 صباحاً حتى ٦ مساءً
+                  . للحالات الطارئة، تواصل معنا عبر واتساب.
+                </p>
+                <div class="support-status">
+                  متاح الآن
+                  <span class="status-dot-green"></span>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============== FOOTER ============== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-card">
+          <div class="footer-bg" aria-hidden="true"></div>
+
+          <div class="footer-grid">
+            <!-- Brand col -->
+            <div class="footer-col footer-brand-col">
+              <a href="#" class="footer-brand">
+                <span class="brand-mark" aria-hidden="true">ش</span>
+                <span>
+                  <span class="brand-name">شهادتي</span>
+                  <span class="brand-tag">الأول عربياً</span>
+                </span>
+              </a>
+              <p class="footer-blurb">
+                المنصة الأولى عربياً لتصميم الشهادات الاحترافية وإرسالها جماعياً
+                بالذكاء الاصطناعي.
+              </p>
+
+              <ul class="footer-contacts">
+                <li>
+                  <span dir="ltr">info@certificate.com</span>
+                  <span class="footer-bubble"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <rect
+                        x="2"
+                        y="3"
+                        width="12"
+                        height="10"
+                        rx="1.5"
+                        stroke="#0b1e3d"
+                        stroke-width="1.4"
+                      />
+                      <path
+                        d="m2 5 6 4 6-4"
+                        stroke="#0b1e3d"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span dir="ltr">+966 50 000 0000</span>
+                  <span class="footer-bubble"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M3 3h2l1 3-1.5 1A8 8 0 0 0 9 12l1-1.5 3 1V14a1 1 0 0 1-1 1A10 10 0 0 1 2 5a1 1 0 0 1 1-2Z"
+                        stroke="#0b1e3d"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      /></svg
+                  ></span>
+                </li>
+                <li>
+                  <span>الرياض، المملكة العربية السعودية</span>
+                  <span class="footer-bubble"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="M8 14s5-4.6 5-8.4A5 5 0 0 0 3 5.6C3 9.4 8 14 8 14Z"
+                        stroke="#0b1e3d"
+                        stroke-width="1.4"
+                        stroke-linejoin="round"
+                      />
+                      <circle
+                        cx="8"
+                        cy="6"
+                        r="1.5"
+                        stroke="#0b1e3d"
+                        stroke-width="1.4"
+                      /></svg
+                  ></span>
+                </li>
+              </ul>
+
+              <ul class="footer-socials" aria-label="حسابات التواصل الاجتماعي">
+                <li>
+                  <a href="#" aria-label="X"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d="m3 3 10 10M13 3 3 13"
+                        stroke="#fff"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" aria-label="Instagram"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <rect
+                        x="2.5"
+                        y="2.5"
+                        width="11"
+                        height="11"
+                        rx="3"
+                        stroke="#fff"
+                        stroke-width="1.4"
+                      />
+                      <circle
+                        cx="8"
+                        cy="8"
+                        r="2.4"
+                        stroke="#fff"
+                        stroke-width="1.4"
+                      />
+                      <circle cx="11.4" cy="4.6" r="0.7" fill="#fff" /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" aria-label="LinkedIn"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <rect
+                        x="2"
+                        y="2"
+                        width="12"
+                        height="12"
+                        rx="2"
+                        stroke="#fff"
+                        stroke-width="1.4"
+                      />
+                      <path
+                        d="M5.5 7v4M5.5 5.4v.1M8 11V8c0-1 1-1.5 1.8-1.5S11 7 11 8v3"
+                        stroke="#fff"
+                        stroke-width="1.4"
+                        stroke-linecap="round"
+                      /></svg
+                  ></a>
+                </li>
+                <li>
+                  <a href="#" aria-label="YouTube"
+                    ><svg viewBox="0 0 16 16" fill="none">
+                      <rect
+                        x="1.5"
+                        y="3.5"
+                        width="13"
+                        height="9"
+                        rx="2"
+                        stroke="#fff"
+                        stroke-width="1.4"
+                      />
+                      <path d="M7 6.5v3l3-1.5-3-1.5Z" fill="#fff" /></svg
+                  ></a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Product + company links (balanced block) -->
+            <div class="footer-col footer-nav-col">
+              <div class="footer-nav-grid">
+                <div class="footer-nav-block">
+                  <h4>المنتج</h4>
+                  <ul>
+                    <li><a href="#">القوالب</a></li>
+                    <li><a href="#">مولّد الذكاء الاصطناعي</a></li>
+                    <li><a href="#">الإرسال الجماعي</a></li>
+                    <li><a href="#">الأسعار</a></li>
+                    <li><a href="#">الميزات</a></li>
+                  </ul>
+                </div>
+                <div class="footer-nav-block">
+                  <h4>الشركة</h4>
+                  <ul>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© 2026 شهادتي. جميع الحقوق محفوظة.</p>
+            <p class="status">
+              <span class="status-dot status-dot--green"></span>جميع الخدمات
+              تعمل بشكل طبيعي
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./script.js"></script>
+
+    <!-- Cursor animation -->
+    <script>
+      (function () {
+        const dot = document.getElementById("cursorDot");
+        const ring = document.getElementById("cursorRing");
+        let mx = -100,
+          my = -100;
+        let rx = -100,
+          ry = -100;
+
+        document.addEventListener("mousemove", function (e) {
+          mx = e.clientX;
+          my = e.clientY;
+          dot.style.transform =
+            "translate(" + (mx - 4) + "px, " + (my - 4) + "px)";
+        });
+
+        (function animate() {
+          rx += (mx - rx) * 0.12;
+          ry += (my - ry) * 0.12;
+          ring.style.transform =
+            "translate(" + (rx - 16) + "px, " + (ry - 16) + "px)";
+          requestAnimationFrame(animate);
+        })();
+
+        /* Grow ring on hoverable elements */
+        const hoverables =
+          'a, button, [role="button"], input, textarea, select, label';
+        document.querySelectorAll(hoverables).forEach(function (el) {
+          el.addEventListener("mouseenter", function () {
+            ring.classList.add("cursor-ring--hover");
+          });
+          el.addEventListener("mouseleave", function () {
+            ring.classList.remove("cursor-ring--hover");
+          });
+        });
+
+        /* Hide when leaving window */
+        document.addEventListener("mouseleave", function () {
+          dot.style.opacity = "0";
+          ring.style.opacity = "0";
+        });
+        document.addEventListener("mouseenter", function () {
+          dot.style.opacity = "1";
+          ring.style.opacity = "1";
+        });
+      })();
+    </script>
+  </body>
+</html>
